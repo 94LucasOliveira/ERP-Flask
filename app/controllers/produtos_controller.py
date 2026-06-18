@@ -1,0 +1,7 @@
+from app.extensions import db
+from app.models import categoria, Produto
+
+def listar_todos_produtos():
+    return Produto.query.order_by(Produto.id.desc()).all()
+
+
