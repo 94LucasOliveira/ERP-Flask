@@ -23,12 +23,12 @@
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="{{url_for('web.listar_produtos_view')}}">
-                            <i class="bi bi-box-tags"></i> Categoria
+                            <i class="bi bi-tags"></i> Categoria
                         </a>
                     </li>
                         <li class="nav-item">
                         <a class="nav-link" href="{{url_for('web.listar_produtos_view')}}">
-                            <i class="bi bi-box-people"></i> Usuários
+                            <i class="bi bi-people"></i> Usuários
                         </a>
                     </li>
                 </ul>
@@ -37,13 +37,12 @@
     </nav>
 
     <div class="container">
-        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% with messages = get_flashed_messages(with_categories=True) %}
             {% if messages %}
                 {% for categoria, mensagem in messages %}
                     <div class="alert alert-{{ categoria }} alert-dismissible fade show shadow-sm" role="alert">
                         {{ mensagem }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
-                        </button>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
                 {% endfor %}
             {% endif %}
