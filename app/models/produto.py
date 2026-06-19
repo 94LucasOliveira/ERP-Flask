@@ -5,11 +5,9 @@ class Produto(db.Model):
 
     id = db.Column(db.Integer, primary_key=True, autoincrement=True)
     nome = db.Column(db.String(100), nullable=False)
-    preco = db.Collumn(db.Float, nullable=False)
+    preco = db.Column(db.Float, nullable=False)
 
     categoria_id = db.Column(db.Integer, db.ForeignKey("categorias.id"), nullable=False)
-
-    produtos = db.relationship("Produto", backref="categoria", lazy=True)
 
     def to_dict(self):
         return {

@@ -6,7 +6,7 @@
         <h2 class="h3 text-secondary"> 
             <i class="bi bi-box-seam"></i> Controle de Produtos
         </h2>
-        <a {# href="{{url_for('web.novo_produto_view')}}" #} class="btn btn-warning shadow-sm fw-semibold">
+        <a href="{{url_for('web.novo_produto_view')}}" class="btn btn-warning shadow-sm fw-semibold">
             <i class="bi bi-plus-lg"></i> Inserir Produto
         </a>
     </div>
@@ -24,6 +24,46 @@
                     </tr>
                 </thead>
             </table>
+            <tbody>
+
+                {% for p in produtos %}
+
+                    <tr>
+                        <td class="fw-bold">{{ produtos.id }}</td>
+                        <td>{{ produtos.nome }}</td>
+                        <td>R$ {{ "%.2f"|format(produtos.id ) }}</td>
+                        <td>
+                            <span class="badge bg-info text-dark fw-semibold">
+                                {{ produto.categoria.nome}}
+                            </span>
+                        </td>
+                        <td>
+                            <div class="d-flex justify-content-center gap-2">
+                                <a href="{{ url_for('web.editar_produto_view', id=produto.id)}}" class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <form class="{{ url_for('web.excluir_produto_view', id=produto.id)}}" method="DELETE" onsubmit="return confirm('Deseja retirar {{ produto.nome }} do estoque?');">
+                                    <button class="btn btn-sm btn-outline-danger">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                
+                                </form>
+                            </div>
+                            </td>
+                        </td>
+                    </tr>
+                
+                {% else %}
+
+                    <tr>
+                        <td colspan="5" class="text-muted py-4">
+                            Estoque vazio. Adicione novos itens.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
         </div>    
     </div>
 
